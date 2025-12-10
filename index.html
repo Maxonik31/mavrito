@@ -2,62 +2,87 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telegram Mini App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Объявления</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Заголовок -->
-        <header class="header">
-            <h1>Объявления</h1>
-            <a href="/add" class="btn btn--primary">+ Добавить объявление</a>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">Объявления</h1>
+                <a href="/add" class="btn-add">
+                    <span class="btn-add-icon">+</span>
+                    <span class="btn-add-text">Добавить</span>
+                </a>
+            </div>
         </header>
 
-        <!-- Список объявлений -->
-        <main class="listings">
+        <!-- MAIN CONTENT -->
+        <main class="app-main">
             {% if tovari %}
-                {% for tovar in tovari %}
-                    <article class="listing-card">
-                        <div class="listing-header">
-                            <h2 class="listing-title">{{ tovar.tovar_nm }}</h2>
-                            <span class="listing-category">{{ tovar.category or 'Без категории' }}</span>
-                        </div>
-
-                        {% if tovar.opisanie %}
-                            <p class="listing-description">{{ tovar.opisanie }}</p>
-                        {% endif %}
-
-                        <div class="listing-details">
-                            <div class="detail-item">
-                                <span class="detail-label">Цена:</span>
-                                <span class="detail-value price">{{ tovar.price }} ₽</span>
+                <div class="listings-grid">
+                    {% for tovar in tovari %}
+                        <div class="listing-item">
+                            <div class="listing-image">
+                                <div class="image-placeholder">
+                                    {% if tovar.category %}
+                                        <span class="category-label">{{ tovar.category }}</span>
+                                    {% endif %}
+                                </div>
                             </div>
                             
-                            {% if tovar.kolvo is not none %}
-                                <div class="detail-item">
-                                    <span class="detail-label">В наличии:</span>
-                                    <span class="detail-value">{{ tovar.kolvo }} шт.</span>
+                            <div class="listing-body">
+                                <h2 class="listing-title">{{ tovar.tovar_nm }}</h2>
+                                
+                                {% if tovar.opisanie %}
+                                    <p class="listing-description">{{ tovar.opisanie }}</p>
+                                {% endif %}
+                                
+                                <div class="listing-price">
+                                    <span class="price-value">{{ tovar.price | int }}</span>
+                                    <span class="price-currency">₽</span>
                                 </div>
-                            {% endif %}
-                            
-                            {% if tovar.gorod %}
-                                <div class="detail-item">
-                                    <span class="detail-label">Город:</span>
-                                    <span class="detail-value">{{ tovar.gorod }}</span>
+                                
+                                <div class="listing-meta">
+                                    {% if tovar.kolvo %}
+                                        <span class="meta-item">
+                                            <span class="meta-label">В наличии:</span>
+                                            <span class="meta-value">{{ tovar.kolvo }} шт.</span>
+                                        </span>
+                                    {% endif %}
+                                    
+                                    {% if tovar.gorod %}
+                                        <span class="meta-item">
+                                            <span class="meta-icon">📍</span>
+                                            <span class="meta-value">{{ tovar.gorod }}</span>
+                                        </span>
+                                    {% endif %}
                                 </div>
-                            {% endif %}
+                                
+                                <div class="listing-footer">
+                                    <span class="time-ago">
+                                        {% if tovar.get('created_at') %}
+                                            {{ tovar.created_at }}
+                                        {% else %}
+                                            Недавно
+                                        {% endif %}
+                                    </span>
+                                    <button class="btn-action">Подробнее →</button>
+                                </div>
+                            </div>
                         </div>
-
-                        <div class="listing-footer">
-                            <button class="btn btn--secondary">Подробнее</button>
-                        </div>
-                    </article>
-                {% endfor %}
+                    {% endfor %}
+                </div>
             {% else %}
                 <div class="empty-state">
-                    <p>Объявлений пока нет</p>
-                    <a href="/add" class="btn btn--primary">Создать объявление</a>
+                    <div class="empty-icon">📋</div>
+                    <h2>Объявлений нет</h2>
+                    <p>Станьте первым, кто добавит объявление</p>
+                    <a href="/add" class="btn-primary">Добавить первое объявление</a>
                 </div>
             {% endif %}
         </main>
