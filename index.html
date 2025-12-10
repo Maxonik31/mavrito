@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Mini App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="header">
+            <h1>Объявления</h1>
+            <a href="/add" class="btn btn--primary">+ Добавить объявление</a>
+        </header>
+
+        <!-- Список объявлений -->
+        <main class="listings">
+            {% if tovari %}
+                {% for tovar in tovari %}
+                    <article class="listing-card">
+                        <div class="listing-header">
+                            <h2 class="listing-title">{{ tovar.tovar_nm }}</h2>
+                            <span class="listing-category">{{ tovar.category or 'Без категории' }}</span>
+                        </div>
+
+                        {% if tovar.opisanie %}
+                            <p class="listing-description">{{ tovar.opisanie }}</p>
+                        {% endif %}
+
+                        <div class="listing-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Цена:</span>
+                                <span class="detail-value price">{{ tovar.price }} ₽</span>
+                            </div>
+                            
+                            {% if tovar.kolvo is not none %}
+                                <div class="detail-item">
+                                    <span class="detail-label">В наличии:</span>
+                                    <span class="detail-value">{{ tovar.kolvo }} шт.</span>
+                                </div>
+                            {% endif %}
+                            
+                            {% if tovar.gorod %}
+                                <div class="detail-item">
+                                    <span class="detail-label">Город:</span>
+                                    <span class="detail-value">{{ tovar.gorod }}</span>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="listing-footer">
+                            <button class="btn btn--secondary">Подробнее</button>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <p>Объявлений пока нет</p>
+                    <a href="/add" class="btn btn--primary">Создать объявление</a>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

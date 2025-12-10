@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить объявление</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="header">
+            <a href="/" class="btn btn--secondary btn--sm">← Назад</a>
+            <h1>Создать объявление</h1>
+        </header>
+
+        <!-- Форма добавления -->
+        <main class="form-wrapper">
+            {% if success %}
+                <div class="alert alert--success">
+                    ✓ Объявление успешно добавлено!
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="alert alert--error">
+                    ✗ {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" class="form">
+                <!-- Заголовок -->
+                <div class="form-group">
+                    <label for="tovar_nm" class="form-label">Заголовок <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="tovar_nm" 
+                        name="tovar_nm" 
+                        class="form-input"
+                        placeholder="Введите название товара"
+                        required
+                    >
+                </div>
+
+                <!-- Описание -->
+                <div class="form-group">
+                    <label for="opisanie" class="form-label">Описание</label>
+                    <textarea 
+                        id="opisanie" 
+                        name="opisanie" 
+                        class="form-textarea"
+                        placeholder="Подробное описание товара или услуги"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <!-- Категория -->
+                <div class="form-group">
+                    <label for="category" class="form-label">Категория</label>
+                    <select id="category" name="category" class="form-select">
+                        <option value="">Выберите категорию</option>
+                        <option value="Электроника">Электроника</option>
+                        <option value="Мебель">Мебель</option>
+                        <option value="Одежда">Одежда</option>
+                        <option value="Авто">Авто</option>
+                        <option value="Недвижимость">Недвижимость</option>
+                        <option value="Услуги">Услуги</option>
+                    </select>
+                </div>
+
+                <!-- Цена -->
+                <div class="form-group">
+                    <label for="price" class="form-label">Цена (₽) <span class="required">*</span></label>
+                    <input 
+                        type="number" 
+                        id="price" 
+                        name="price" 
+                        class="form-input"
+                        placeholder="0"
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <!-- Количество -->
+                <div class="form-group">
+                    <label for="kolvo" class="form-label">Количество (шт.)</label>
+                    <input 
+                        type="number" 
+                        id="kolvo" 
+                        name="kolvo" 
+                        class="form-input"
+                        placeholder="0"
+                        min="0"
+                    >
+                </div>
+
+                <!-- Город -->
+                <div class="form-group">
+                    <label for="gorod" class="form-label">Город <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="gorod" 
+                        name="gorod" 
+                        class="form-input"
+                        placeholder="Город проживания"
+                        required
+                    >
+                </div>
+
+                <!-- Кнопки -->
+                <div class="form-actions">
+                    <a href="/" class="btn btn--secondary">Отмена</a>
+                    <button type="submit" class="btn btn--primary">Опубликовать</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
